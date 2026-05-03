@@ -1,0 +1,42 @@
+<div class="multi-select-wrapper">
+    <div class="multi-select-label" *ngIf="label">
+        {{ label }}
+        <span class="clear-link" *ngIf="selected.length > 0" (click)="clearAll()">Clear all</span>
+    </div>
+
+    <div class="selected-chips" *ngIf="selected.length > 0">
+        <span class="chip" *ngFor="let s of selected" (click)="toggle(s)">
+            {{ s }} <span class="chip-remove">×</span>
+        </span>
+    </div>
+
+    <input
+        type="text"
+        class="ms-search"
+        placeholder="Search..."
+        [(ngModel)]="searchText"
+        *ngIf="options.length > 6"
+    />
+
+    <div class="options-list">
+        <label
+            class="option-item"
+            *ngFor="let opt of filteredOptions"
+            [class.selected]="isChecked(opt)"
+            [class.disabled]="!isChecked(opt) && selected.length >= maxSelect"
+        >
+            <input
+                type="checkbox"
+                [checked]="isChecked(opt)"
+                (change)="toggle(opt)"
+                [disabled]="!isChecked(opt) && selected.length >= maxSelect"
+            />
+            {{ opt }}
+        </label>
+        <p class="no-options" *ngIf="filteredOptions.length === 0">No options found.</p>
+    </div>
+
+    <div class="select-count" *ngIf="maxSelect < 999">
+        {{ selected.length }} / {{ maxSelect }} selected
+    </div>
+</div>

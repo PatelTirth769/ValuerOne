@@ -1,0 +1,75 @@
+<div class="register-container">
+    <h2>Create Account</h2>
+
+    <!-- Error Message -->
+    <div class="error-message-box" *ngIf="errorMessage">
+        {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="registerForm" (submit)="onSubmit($event)">
+
+        <!-- Username -->
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" formControlName="username" placeholder="Enter your username"
+                [class.is-invalid]="isFieldInvalid('username')" [disabled]="isLoading">
+            <div class="error-message"
+                *ngIf="registerForm.get('username')?.hasError('required') && isFieldInvalid('username')">
+                Username is required.
+            </div>
+            <div class="error-message"
+                *ngIf="registerForm.get('username')?.hasError('minlength') && isFieldInvalid('username')">
+                Username must be at least 3 characters.
+            </div>
+        </div>
+
+        <!-- Email -->
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" formControlName="email" placeholder="Enter your email"
+                [class.is-invalid]="isFieldInvalid('email')" [disabled]="isLoading">
+            <div class="error-message"
+                *ngIf="registerForm.get('email')?.hasError('required') && isFieldInvalid('email')">
+                Email is required.
+            </div>
+            <div class="error-message" *ngIf="registerForm.get('email')?.hasError('email') && isFieldInvalid('email')">
+                Invalid email address.
+            </div>
+        </div>
+
+        <!-- Password -->
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" formControlName="password" placeholder="Create a password"
+                [class.is-invalid]="isFieldInvalid('password')" [disabled]="isLoading">
+            <div class="error-message"
+                *ngIf="registerForm.get('password')?.hasError('required') && isFieldInvalid('password')">
+                Password is required.
+            </div>
+            <div class="error-message"
+                *ngIf="(registerForm.get('password')?.hasError('minlength') || registerForm.get('password')?.hasError('pattern')) && isFieldInvalid('password')">
+                Password must be 8+ chars (A-Z, a-z, 0-9, special).
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" [disabled]="registerForm.invalid || isLoading">
+            <span *ngIf="!isLoading">Register</span>
+            <span *ngIf="isLoading">Creating Account...</span>
+        </button>
+
+        <div class="divider">
+            <span>OR</span>
+        </div>
+
+        <!-- Google Login -->
+        <button type="button" class="google-btn" (click)="loginWithGoogle()" [disabled]="isLoading">
+            <img src="/assets/google-icon.svg" alt="G" width="20">
+            Register with Google
+        </button>
+
+        <p class="login-text">
+            Already have an account? <a routerLink="/login">Login</a>
+        </p>
+    </form>
+</div>

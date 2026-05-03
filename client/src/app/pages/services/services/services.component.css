@@ -1,0 +1,240 @@
+/* ===== SEARCH SECTION ===== */
+.search-section {
+    background-color: #2c3e5a;
+    padding: 30px 0;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.search-box select,
+.search-box input[type="text"] {
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background-color: #fff;
+    color: #374151;
+    width: 160px;
+    height: 42px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    flex: none;
+}
+
+.search-box input[type="text"] {
+    cursor: text;
+}
+
+.search-box select:hover,
+.search-box input[type="text"]:hover {
+    border-color: #9ca3af;
+}
+
+.search-box select:focus,
+.search-box input[type="text"]:focus {
+    border-color: #d4a843;
+    box-shadow: 0 0 0 2px rgba(212, 168, 67, 0.2);
+}
+
+.search-btn {
+    padding: 10px 28px;
+    background-color: #d4a843;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    height: 42px;
+    transition: background-color 0.2s, transform 0.1s;
+    letter-spacing: 0.3px;
+}
+
+.search-btn:hover {
+    background-color: #c49a3a;
+    transform: translateY(-1px);
+}
+
+.search-btn:active {
+    transform: translateY(0);
+}
+
+
+/* ===== VALUER DIRECTORY ===== */
+.valuer-directory {
+    padding: 50px 0 60px;
+    background-color: #f8f9fa;
+}
+
+.valuer-directory .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #2c3e5a;
+    margin-bottom: 35px;
+    letter-spacing: 0.3px;
+}
+
+.valuer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.valuer-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #e5e7eb;
+}
+
+.valuer-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.avatar {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+    border-radius: 50%;
+    margin: 0 auto 16px;
+}
+
+.valuer-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 6px;
+}
+
+.valuer-type {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 0 0 10px;
+}
+
+.valuer-location {
+    display: block;
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.valuer-details {
+    font-size: 0.82rem;
+    color: #6b7280;
+    margin-bottom: 10px;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #475569;
+}
+
+.view-profile-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 7px 20px;
+    background-color: #1e293b;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.view-profile-btn:hover {
+    background-color: #334155;
+}
+
+
+/* ===== STATES: Loading, No Results, Initial ===== */
+.loading-spinner {
+    text-align: center;
+    padding: 40px 0;
+    color: #64748b;
+}
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid #e2e8f0;
+    border-top-color: #2c3e5a;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.no-results,
+.initial-message {
+    text-align: center;
+    padding: 40px 20px;
+    color: #64748b;
+    font-size: 1rem;
+}
+
+.clear-btn {
+    margin-top: 12px;
+    padding: 8px 22px;
+    background-color: #e2e8f0;
+    color: #1e293b;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.clear-btn:hover {
+    background-color: #cbd5e1;
+}
+
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .search-box {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-box select,
+    .search-box input[type="text"],
+    .search-btn {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .valuer-grid {
+        grid-template-columns: 1fr;
+    }
+}

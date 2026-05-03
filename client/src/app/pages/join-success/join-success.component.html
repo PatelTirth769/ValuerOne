@@ -1,0 +1,74 @@
+<div class="success-page">
+  <div class="success-card">
+
+    <!-- Animated Checkmark -->
+    <div class="check-circle">
+      <svg viewBox="0 0 52 52" class="checkmark">
+        <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+        <path class="checkmark-check" fill="none" d="M14 27l7 7 17-17"/>
+      </svg>
+    </div>
+
+    <h1 class="title">Application Submitted!</h1>
+    <p class="subtitle" *ngIf="valuerName">Thank you, <strong>{{ valuerName }}</strong>.</p>
+    <p class="subtitle" *ngIf="!valuerName">Thank you for applying to join ValuerOne.</p>
+
+    <!-- Reference Number Box -->
+    <div class="ref-box">
+      <p class="ref-label">Your Reference Number</p>
+      <p class="ref-number">{{ referenceNumber }}</p>
+      <p class="ref-note" *ngIf="email">A confirmation email has been sent to <strong>{{ email }}</strong></p>
+    </div>
+
+    <!-- What Happens Next Timeline -->
+    <div class="timeline-section">
+      <h2>What Happens Next?</h2>
+      <ul class="timeline">
+        <li class="step done">
+          <div class="step-icon">✅</div>
+          <div class="step-content">
+            <strong>Application Received</strong>
+            <span>Your details have been saved successfully.</span>
+          </div>
+        </li>
+        <li class="step active">
+          <div class="step-icon">💳</div>
+          <div class="step-content">
+            <strong>Upload Payment Check — Action Required!</strong>
+            <span>
+              Pay the membership fee by cheque payable to <strong>"ValuerOne"</strong> and upload
+              a clear photo of the cheque. Click the button below to proceed.
+            </span>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-icon">🔍</div>
+          <div class="step-content">
+            <strong>Admin Review</strong>
+            <span>Our team will verify your documents and payment within 2–3 business days.</span>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-icon">🏆</div>
+          <div class="step-content">
+            <strong>Go Live on ValuerOne</strong>
+            <span>Once approved, your profile will be visible to banks, NBFCs, courts, and customers.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <a routerLink="/my-application" class="btn primary">💳 Upload Payment Check</a>
+      <a routerLink="/" class="btn outline">Go to Home</a>
+    </div>
+
+    <p class="help-text">
+      Need help? Contact us at
+      <a href="mailto:support@valuerone.com">support&#64;valuerone.com</a>
+      with your reference number <strong>{{ referenceNumber }}</strong>.
+    </p>
+
+  </div>
+</div>

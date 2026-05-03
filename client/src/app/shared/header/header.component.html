@@ -1,0 +1,55 @@
+<header class="main-header">
+    <div class="header-container">
+        <a routerLink="/" class="logo" (click)="closeMenu()">
+            <span class="logo-text">ValuerOne</span>
+        </a>
+
+        <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-menu" [class.open]="isMenuOpen">
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                (click)="closeMenu()">Home</a>
+            <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a>
+            <a routerLink="/services" routerLinkActive="active" (click)="closeMenu()">Services</a>
+            <a routerLink="/find-valuer" routerLinkActive="active" (click)="closeMenu()">Find a Valuer</a>
+            <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+            <a routerLink="/join" routerLinkActive="active" class="join-btn" (click)="closeMenu()">Join ValuerOne</a>
+            <!-- Login Button (Visible when NOT logged in) -->
+            <a *ngIf="!authService.isAuthenticated()" routerLink="/login" routerLinkActive="active" class="login-btn"
+                (click)="closeMenu()">Login</a>
+
+            <!-- Profile Section (Visible when logged in) -->
+            <div *ngIf="authService.isAuthenticated()" class="profile-container">
+                <div class="profile-trigger" (click)="toggleProfileMenu()">
+                    <div class="avatar-circle">
+                        {{ authService.currentUser?.username?.charAt(0)?.toUpperCase() || 'U' }}
+                    </div>
+                </div>
+
+                <!-- Profile Popup -->
+                <div class="profile-dropdown" *ngIf="showProfileMenu">
+                    <div class="user-details">
+                        <span class="user-name">{{ authService.currentUser?.username }}</span>
+                        <span class="user-email">{{ authService.currentUser?.email }}</span>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a routerLink="/my-application" class="dropdown-item" (click)="closeMenu()">
+                        <span class="icon">📋</span> My Application
+                    </a>
+                    <a *ngIf="authService.currentUser?.role === 'admin'"
+                       routerLink="/admin" class="dropdown-item admin-link" (click)="closeMenu()">
+                        <span class="icon">🏛</span> Admin Panel
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item logout-action" (click)="logout()">
+                        <span class="icon">➜</span> Logout
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>

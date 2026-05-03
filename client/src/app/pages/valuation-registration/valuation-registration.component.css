@@ -1,0 +1,138 @@
+.file-upload-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 5px;
+    /* Reduced to make room for error message if needed, or just cleaner */
+    text-align: left;
+}
+
+.file-upload-group label {
+    font-weight: 500;
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-left: 2px;
+    margin-bottom: 4px;
+}
+
+/* Input Styles */
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    /* Ensure padding doesn't affect width */
+    transition: border-color 0.2s;
+    background-color: #fff;
+}
+
+input[type="file"] {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 0.9rem;
+    color: #4b5563;
+    height: 44px;
+    display: flex;
+    align-items: center;
+}
+
+input[type="file"]:hover {
+    border-color: #0ea5a5;
+}
+
+input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: none;
+    background-color: #e2e8f0;
+    color: #1e293b;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background-color: #cbd5e1;
+}
+
+textarea {
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* Validation Styles */
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+    /* For the star */
+}
+
+.is-invalid {
+    border-color: #dc2626 !important;
+    /* Red border */
+}
+
+/* Error Message Text */
+.error-message {
+    color: #dc2626;
+    font-size: 0.8rem;
+    margin-top: 4px;
+    margin-left: 2px;
+    display: block;
+    text-align: left;
+}
+
+/* Red Star Indicator inside Input */
+.required-star::after {
+    content: "*";
+    color: #dc2626;
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    /* Adjust based on input padding */
+    font-size: 1.2rem;
+    line-height: 1;
+    pointer-events: none;
+}
+
+/* Adjust star position for textarea */
+.required-star.textarea-wrapper::after {
+    top: 12px;
+}
+
+/* Adjust star position for select */
+.required-star.select-wrapper::after {
+    right: 30px;
+    /* Avoid arrow overlap */
+}
+
+/* Only show star if the field is invalid and required? 
+   No, user said "if not validate then red color small star come at end of field box".
+   Usually this means invalid state. */
+
+/* Disabled Button Style */
+button:disabled {
+    background-color: #94a3b8;
+    /* Gray color */
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+button:disabled:hover {
+    background-color: #94a3b8;
+    /* No hover effect change */
+}

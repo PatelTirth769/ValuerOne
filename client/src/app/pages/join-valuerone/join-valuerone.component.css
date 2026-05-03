@@ -1,0 +1,302 @@
+:host { display: block; }
+
+.join-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+/* ── Progress Bar ── */
+.progress-bar-outer {
+    margin-bottom: 32px;
+    position: relative;
+}
+
+.progress-track {
+    position: absolute;
+    top: 18px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #e5e7eb;
+    z-index: 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #7c3aed);
+    transition: width 0.4s ease;
+}
+
+.steps-nav {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+}
+
+.step-dot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    gap: 6px;
+}
+
+.dot-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e5e7eb;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: 3px solid #e5e7eb;
+    transition: all 0.25s;
+}
+
+.step-dot.active .dot-num  { background: #6366f1; border-color: #6366f1; color: #fff; }
+.step-dot.done .dot-num    { background: #10b981; border-color: #10b981; color: #fff; }
+
+.dot-label {
+    font-size: 0.7rem;
+    color: #9ca3af;
+    white-space: nowrap;
+}
+.step-dot.active .dot-label { color: #6366f1; font-weight: 600; }
+.step-dot.done .dot-label   { color: #10b981; }
+
+/* ── Form Card ── */
+.form-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    padding: 36px 40px;
+}
+
+.form-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #1f2937;
+    margin: 0 0 4px;
+}
+
+.form-subtitle {
+    color: #6b7280;
+    font-size: 0.92rem;
+    margin-bottom: 28px;
+}
+
+/* ── Step Sections ── */
+.step-heading {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #374151;
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f3f4f6;
+}
+
+.sub-section { margin-bottom: 20px; }
+.sub-section h4 { font-size: 0.95rem; color: #4b5563; margin: 16px 0 8px; }
+
+.step-note { color: #6b7280; font-size: 0.88rem; margin-bottom: 16px; }
+
+/* ── Form Layout ── */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group.full-width { grid-column: 1 / -1; }
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.req { color: #ef4444; }
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="number"],
+.form-group input[type="date"],
+.form-group select,
+.form-group textarea {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    background: #fafafa;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #6366f1;
+    background: #fff;
+}
+
+.err { color: #ef4444; font-size: 0.78rem; }
+.hint { color: #9ca3af; font-size: 0.75rem; }
+
+/* ── Radio/Checkbox Groups ── */
+.radio-group, .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.radio-group label, .checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    cursor: pointer;
+    color: #374151;
+    font-weight: 400;
+}
+
+/* ── OTP Row ── */
+.otp-row {
+    display: flex;
+    gap: 8px;
+}
+
+.otp-row input { flex: 1; }
+
+.btn-otp {
+    padding: 8px 16px;
+    background: #6366f1;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.btn-otp:disabled { background: #c4b5fd; cursor: not-allowed; }
+.btn-otp.verify { background: #10b981; }
+
+.verified-badge {
+    display: inline-block;
+    background: #d1fae5;
+    color: #065f46;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+/* ── RVO Cards ── */
+.rvo-card {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.rvo-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.btn-remove {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.btn-add-rvo {
+    background: none;
+    border: 2px dashed #6366f1;
+    color: #6366f1;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 0.88rem;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 8px;
+}
+.btn-add-rvo:hover { background: #ede9fe; }
+
+.file-preview {
+    font-size: 0.8rem;
+    color: #10b981;
+    margin-top: 4px;
+}
+
+/* ── Summary Box ── */
+.summary-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 20px;
+}
+.summary-box h4 { margin: 0 0 10px; color: #065f46; }
+.summary-box p { margin: 4px 0; font-size: 0.88rem; color: #374151; }
+.summary-box .badge { font-size: 0.75rem; padding: 2px 8px; border-radius: 12px; background: #d1fae5; color: #065f46; }
+.summary-box .notice { margin-top: 10px; color: #6b7280; font-style: italic; font-size: 0.82rem; }
+
+/* ── Navigation Buttons ── */
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 32px;
+    gap: 12px;
+}
+
+.btn-prev, .btn-next, .btn-submit {
+    padding: 11px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+}
+
+.btn-prev { background: #f3f4f6; color: #374151; }
+.btn-prev:hover { background: #e5e7eb; }
+
+.btn-next { background: #6366f1; color: #fff; margin-left: auto; }
+.btn-next:hover { background: #4f46e5; }
+
+.btn-submit { background: #10b981; color: #fff; margin-left: auto; }
+.btn-submit:hover { background: #059669; }
+.btn-submit:disabled { background: #6ee7b7; cursor: not-allowed; }
+
+@media (max-width: 640px) {
+    .form-row { grid-template-columns: 1fr; }
+    .form-card { padding: 20px 16px; }
+    .steps-nav { gap: 0; }
+    .dot-label { display: none; }
+}

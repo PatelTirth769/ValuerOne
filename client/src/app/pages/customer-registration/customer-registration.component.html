@@ -1,0 +1,96 @@
+<section class="form-section">
+    <h2>Customer Registration</h2>
+
+    <form class="form-card" [formGroup]="customerForm" (submit)="onSubmit($event)">
+
+        <!-- Full Name -->
+        <div class="form-group" [class.required-star]="isFieldInvalid('name')">
+            <input type="text" formControlName="name" placeholder="Full Name"
+                [class.is-invalid]="isFieldInvalid('name')">
+            <div class="error-message" *ngIf="isFieldInvalid('name')">Full Name is required.</div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group" [class.required-star]="isFieldInvalid('email')">
+            <input type="email" formControlName="email" placeholder="Email Address"
+                [class.is-invalid]="isFieldInvalid('email')">
+            <div class="error-message"
+                *ngIf="customerForm.get('email')?.hasError('required') && isFieldInvalid('email')">
+                Email is required.</div>
+            <div class="error-message" *ngIf="customerForm.get('email')?.hasError('email') && isFieldInvalid('email')">
+                Invalid email address.</div>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group" [class.required-star]="isFieldInvalid('phone')">
+            <input type="tel" formControlName="phone" placeholder="Phone Number"
+                [class.is-invalid]="isFieldInvalid('phone')">
+            <div class="error-message"
+                *ngIf="customerForm.get('phone')?.hasError('required') && isFieldInvalid('phone')">
+                Phone number is required.</div>
+            <div class="error-message"
+                *ngIf="customerForm.get('phone')?.hasError('pattern') && isFieldInvalid('phone')">
+                Invalid phone number (10 digits required).</div>
+        </div>
+
+        <!-- CIN (Optional) -->
+        <div class="form-group">
+            <input type="text" formControlName="cin" placeholder="CIN Number"
+                [class.is-invalid]="isFieldInvalid('cin')">
+            <div class="error-message" *ngIf="isFieldInvalid('cin')">Invalid CIN format.</div>
+        </div>
+
+        <!-- GST (Optional) -->
+        <div class="form-group">
+            <input type="text" formControlName="gst" placeholder="GST Number"
+                [class.is-invalid]="isFieldInvalid('gst')">
+            <div class="error-message" *ngIf="isFieldInvalid('gst')">Invalid GST format.</div>
+        </div>
+
+        <!-- Organization (Optional) -->
+        <div class="form-group">
+            <input type="text" formControlName="organization" placeholder="Organization Name">
+        </div>
+
+        <!-- Valuation Size -->
+        <div class="form-group" [class.required-star]="isFieldInvalid('valuation_size')">
+            <select formControlName="valuation_size" [class.is-invalid]="isFieldInvalid('valuation_size')">
+                <option value="">Size of Valuation</option>
+                <option>Small</option>
+                <option>Medium</option>
+                <option>Large</option>
+                <option>Very Large</option>
+            </select>
+            <div class="error-message" *ngIf="isFieldInvalid('valuation_size')">Please select valuation size.</div>
+        </div>
+
+        <!-- Number of Employees -->
+        <div class="form-group" [class.required-star]="isFieldInvalid('num_employees')">
+            <select formControlName="num_employees" [class.is-invalid]="isFieldInvalid('num_employees')">
+                <option value="">Number of Employee</option>
+                <option>0-100</option>
+                <option>100-200</option>
+                <option>200-500</option>
+                <option>500-800</option>
+                <option>800-1200</option>
+            </select>
+            <div class="error-message" *ngIf="isFieldInvalid('num_employees')">Please select number of employees.</div>
+        </div>
+
+        <!-- Purpose -->
+        <div class="form-group" [class.required-star]="isFieldInvalid('purpose')">
+            <select formControlName="purpose" [class.is-invalid]="isFieldInvalid('purpose')">
+                <option value="">Purpose of Valuation</option>
+                <option>Land and Buildings</option>
+                <option>Plant and Machinery</option>
+                <option>Finance</option>
+            </select>
+            <div class="error-message" *ngIf="isFieldInvalid('purpose')">Please select purpose.</div>
+        </div>
+
+        <button type="submit" class="btn primary" [disabled]="customerForm.invalid">Request Valuation</button>
+
+        <p class="note">We will contact you within 24 hours.</p>
+
+    </form>
+</section>

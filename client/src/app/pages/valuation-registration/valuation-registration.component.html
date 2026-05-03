@@ -1,0 +1,111 @@
+<section class="form-section">
+  <h2>Valuation Registration</h2>
+
+  <form class="form-card" [formGroup]="valuationForm" (submit)="onSubmit($event)">
+
+    <!-- Property Type -->
+    <div class="form-group" [class.required-star]="isFieldInvalid('property_type')">
+      <select name="property_type" formControlName="property_type" [class.is-invalid]="isFieldInvalid('property_type')">
+        <option value="">Property Type</option>
+        <option>Land and Buildings</option>
+        <option>Plant and Machinery</option>
+        <option>Finance</option>
+      </select>
+      <div class="error-message" *ngIf="isFieldInvalid('property_type')">Property type is required.</div>
+    </div>
+
+    <!-- City -->
+    <div class="form-group" [class.required-star]="isFieldInvalid('city')">
+      <input type="text" name="city" formControlName="city" placeholder="City"
+        [class.is-invalid]="isFieldInvalid('city')">
+      <div class="error-message" *ngIf="isFieldInvalid('city')">City is required.</div>
+    </div>
+
+    <!-- State -->
+    <div class="form-group" [class.required-star]="isFieldInvalid('state')">
+      <input type="text" name="state" formControlName="state" placeholder="State"
+        [class.is-invalid]="isFieldInvalid('state')">
+      <div class="error-message" *ngIf="isFieldInvalid('state')">State is required.</div>
+    </div>
+
+    <!-- Location -->
+    <div class="form-group textarea-wrapper" [class.required-star]="isFieldInvalid('location')">
+      <textarea name="location" formControlName="location" placeholder="Property Location" rows="3"
+        [class.is-invalid]="isFieldInvalid('location')"></textarea>
+      <div class="error-message" *ngIf="isFieldInvalid('location')">Property location is required.</div>
+    </div>
+
+    <!-- Property Name -->
+    <div class="form-group" [class.required-star]="isFieldInvalid('property_name')">
+      <input type="text" name="property_name" formControlName="property_name" placeholder="Property Name"
+        [class.is-invalid]="isFieldInvalid('property_name')">
+      <div class="error-message" *ngIf="isFieldInvalid('property_name')">Property name is required.</div>
+    </div>
+
+    <!-- Institution (Optional) -->
+    <div class="form-group">
+      <input type="text" name="institution" formControlName="institution" placeholder="Bank / Court / Institution">
+    </div>
+
+    <!-- Upload Certificate -->
+    <div class="form-group file-upload-group">
+      <label for="certificate">Upload Certificate</label>
+      <div style="position: relative;" [class.required-star]="isFieldInvalid('certificate_upload')">
+        <input type="file" id="certificate" name="certificate_upload" formControlName="certificate_upload"
+          accept="image/*,.pdf" [class.is-invalid]="isFieldInvalid('certificate_upload')"
+          (change)="onFileSelect($event)">
+      </div>
+      <div class="error-message"
+        *ngIf="valuationForm.get('certificate_upload')?.hasError('required') && isFieldInvalid('certificate_upload')">
+        Certificate is required.</div>
+      <div class="error-message" *ngIf="valuationForm.get('certificate_upload')?.hasError('maxSize')">File size exceeds
+        5MB limit.</div>
+      <div class="error-message" *ngIf="valuationForm.get('certificate_upload')?.hasError('invalidType')">Invalid file
+        format. Only PDF and Images are allowed.</div>
+      <div class="helper-text" style="color: #6b7280; font-size: 0.8rem; margin-top: 4px;">Max size: 5MB. Supported
+        formats: JPG, PNG, PDF</div>
+    </div>
+
+    <!-- Certificate Type (Optional) -->
+    <div class="form-group">
+      <input type="text" name="certificate_type" formControlName="certificate_type" placeholder="Certificate Type">
+    </div>
+
+    <!-- PAN -->
+    <div class="form-group" [class.required-star]="isFieldInvalid('pan')">
+      <input type="text" name="pan" formControlName="pan" placeholder="PAN Number (e.g., ABCDE1234F)"
+        [class.is-invalid]="isFieldInvalid('pan')">
+      <div class="error-message" *ngIf="isFieldInvalid('pan')">Invalid PAN format.</div>
+    </div>
+
+    <!-- AADHAR -->
+    <div class="form-group" [class.required-star]="isFieldInvalid('aadhar')">
+      <input type="text" name="aadhar" formControlName="aadhar" placeholder="AADHAR Number (12 digits)"
+        [class.is-invalid]="isFieldInvalid('aadhar')">
+      <div class="error-message" *ngIf="isFieldInvalid('aadhar')">Invalid AADHAR format (12 digits required).</div>
+    </div>
+
+    <!-- Phone -->
+    <div class="form-group" [class.required-star]="isFieldInvalid('phone')">
+      <input type="tel" name="phone" formControlName="phone" placeholder="Phone Number"
+        [class.is-invalid]="isFieldInvalid('phone')">
+      <div class="error-message" *ngIf="valuationForm.get('phone')?.hasError('required') && isFieldInvalid('phone')">
+        Phone number is required.</div>
+      <div class="error-message" *ngIf="valuationForm.get('phone')?.hasError('pattern') && isFieldInvalid('phone')">
+        Invalid phone number (10 digits required).</div>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group" [class.required-star]="isFieldInvalid('email')">
+      <input type="email" name="email" formControlName="email" placeholder="Email Address"
+        [class.is-invalid]="isFieldInvalid('email')">
+      <div class="error-message" *ngIf="valuationForm.get('email')?.hasError('required') && isFieldInvalid('email')">
+        Email is required.</div>
+      <div class="error-message" *ngIf="valuationForm.get('email')?.hasError('email') && isFieldInvalid('email')">
+        Invalid email address.</div>
+    </div>
+
+    <button class="btn primary" [disabled]="valuationForm.invalid">Submit for Evaluation</button>
+
+  </form>
+</section>

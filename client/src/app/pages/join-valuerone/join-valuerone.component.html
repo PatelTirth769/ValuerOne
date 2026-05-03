@@ -1,0 +1,434 @@
+<div class="join-wrapper">
+  <!-- Progress Bar -->
+  <div class="progress-bar-outer">
+    <div class="steps-nav">
+      <div
+        *ngFor="let s of steps"
+        class="step-dot"
+        [class.active]="currentStep === s.num"
+        [class.done]="currentStep > s.num"
+        (click)="goToStep(s.num)"
+      >
+        <span class="dot-num">{{ s.num }}</span>
+        <span class="dot-label">{{ s.label }}</span>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" [style.width]="((currentStep - 1) / (totalSteps - 1) * 100) + '%'"></div>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <h2 class="form-title">Join ValuerOne</h2>
+    <p class="form-subtitle">Step {{ currentStep }} of {{ totalSteps }} — {{ steps[currentStep - 1].label }}</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <!-- ═══════════════════════════════ STEP 1 ═══════════════════════════════ -->
+      <div *ngIf="currentStep === 1" class="step-section">
+        <h3 class="step-heading">Personal Details</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name (as per PAN) <span class="req">*</span></label>
+            <input type="text" formControlName="full_name" placeholder="Full name as on PAN card" />
+            <div class="err" *ngIf="form.get('full_name')?.invalid && form.get('full_name')?.touched">Required</div>
+          </div>
+          <div class="form-group">
+            <label>Father's / Authorized Signatory Name <span class="req">*</span></label>
+            <input type="text" formControlName="father_or_signatory_name" placeholder="Father's or signatory name" />
+            <div class="err" *ngIf="form.get('father_or_signatory_name')?.invalid && form.get('father_or_signatory_name')?.touched">Required</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date of Birth / Incorporation Date <span class="req">*</span></label>
+            <input type="date" formControlName="date_of_birth" />
+          </div>
+          <div class="form-group">
+            <label>Gender <span class="req">*</span></label>
+            <div class="radio-group">
+              <label><input type="radio" formControlName="gender" value="Male" /> Male</label>
+              <label><input type="radio" formControlName="gender" value="Female" /> Female</label>
+              <label><input type="radio" formControlName="gender" value="Other" /> Other</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>PAN Number <span class="req">*</span></label>
+            <input type="text" formControlName="pan_number" placeholder="e.g., ABCDE1234F" maxlength="10" style="text-transform:uppercase" />
+            <div class="err" *ngIf="form.get('pan_number')?.errors?.['pattern'] && form.get('pan_number')?.touched">Invalid PAN format (e.g., ABCDE1234F)</div>
+            <div class="err" *ngIf="form.get('pan_number')?.errors?.['required'] && form.get('pan_number')?.touched">Required</div>
+          </div>
+          <div class="form-group">
+            <label>Profile Photo (Passport Size) <span class="req">*</span></label>
+            <input type="file" accept="image/jpeg,image/png,image/jpg" (change)="onProfilePhotoSelect($event)" />
+            <small class="hint">JPG/PNG only, max 2MB</small>
+            <div class="file-preview" *ngIf="profilePhotoFile">✓ {{ profilePhotoFile.name }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════ STEP 2 ═══════════════════════════════ -->
+      <div *ngIf="currentStep === 2" class="step-section">
+        <h3 class="step-heading">Contact Details</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Mobile Number <span class="req">*</span></label>
+            <div class="otp-row">
+              <input type="tel" formControlName="mobile" placeholder="10-digit mobile" maxlength="10" [disabled]="otpVerified" />
+              <button type="button" class="btn-otp" (click)="sendOtp()" [disabled]="otpVerified || form.get('mobile')?.invalid">
+                {{ otpSent ? 'Resend OTP' : 'Send OTP' }}
+              </button>
+            </div>
+            <div class="err" *ngIf="form.get('mobile')?.invalid && form.get('mobile')?.touched">Valid 10-digit mobile required</div>
+          </div>
+          <div class="form-group" *ngIf="otpSent && !otpVerified">
+            <label>Enter OTP <span class="req">*</span></label>
+            <div class="otp-row">
+              <input type="text" formControlName="otp" placeholder="6-digit OTP" maxlength="6" />
+              <button type="button" class="btn-otp verify" (click)="verifyOtp()">Verify</button>
+            </div>
+            <small class="hint" *ngIf="devOtp">[DEV] OTP: {{ devOtp }}</small>
+          </div>
+        </div>
+        <div class="verified-badge" *ngIf="otpVerified">✓ Mobile Verified</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email ID <span class="req">*</span></label>
+            <input type="email" formControlName="email" placeholder="your@email.com" />
+            <div class="err" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">Valid email required</div>
+          </div>
+          <div class="form-group">
+            <label>PIN Code <span class="req">*</span></label>
+            <input type="text" formControlName="pin_code" placeholder="6-digit PIN code" maxlength="6" />
+            <div class="err" *ngIf="form.get('pin_code')?.invalid && form.get('pin_code')?.touched">Valid 6-digit PIN required</div>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Office Address <span class="req">*</span></label>
+          <textarea formControlName="office_address" rows="3" placeholder="Full office address"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Area</label>
+            <input type="text" formControlName="area" placeholder="Area / Locality" />
+          </div>
+          <div class="form-group">
+            <label>City <span class="req">*</span></label>
+            <input type="text" formControlName="city" placeholder="City" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>District <span class="req">*</span></label>
+            <input type="text" formControlName="district" placeholder="District" />
+          </div>
+          <div class="form-group">
+            <label>State <span class="req">*</span></label>
+            <select formControlName="state">
+              <option value="">-- Select State --</option>
+              <option *ngFor="let s of getStateNames()" [value]="s">{{ s }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Latitude (optional)</label>
+            <input type="number" formControlName="map_latitude" placeholder="e.g. 23.0225" step="0.00001" />
+          </div>
+          <div class="form-group">
+            <label>Longitude (optional)</label>
+            <input type="number" formControlName="map_longitude" placeholder="e.g. 72.5714" step="0.00001" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════ STEP 3 ═══════════════════════════════ -->
+      <div *ngIf="currentStep === 3" class="step-section">
+        <h3 class="step-heading">Professional Memberships</h3>
+
+        <div class="sub-section" *ngIf="masterData">
+          <h4>IBBI Category</h4>
+          <app-multi-select
+            label="IBBI Category"
+            [options]="masterData.ibbi_categories"
+            [(selected)]="ibbiCategories"
+          ></app-multi-select>
+
+          <h4>IBBI Asset Class</h4>
+          <app-multi-select
+            label="Asset Class"
+            [options]="masterData.ibbi_asset_classes"
+            [(selected)]="ibbiAssetClasses"
+          ></app-multi-select>
+        </div>
+
+        <div class="sub-section">
+          <h4>RVO Memberships</h4>
+          <app-multi-select
+            *ngIf="masterData"
+            label="Select RVOs"
+            [options]="masterData.rvo_list"
+            [(selected)]="selectedRvos"
+          ></app-multi-select>
+
+          <div formArrayName="rvo_memberships">
+            <div *ngFor="let rvo of rvoArray.controls; let i = index" [formGroupName]="i" class="rvo-card">
+              <div class="rvo-card-header">
+                <strong>RVO #{{ i + 1 }}</strong>
+                <button type="button" class="btn-remove" (click)="removeRvo(i)">Remove</button>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>RVO Name <span class="req">*</span></label>
+                  <select formControlName="rvo_name">
+                    <option value="">-- Select RVO --</option>
+                    <option *ngFor="let r of masterData?.rvo_list" [value]="r">{{ r }}</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Membership Number</label>
+                  <input type="text" formControlName="membership_number" placeholder="Membership No." />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Validity Date</label>
+                  <input type="date" formControlName="validity_date" />
+                </div>
+                <div class="form-group">
+                  <label>Upload Membership Certificate</label>
+                  <input type="file" accept="image/*,.pdf" (change)="onRvoCertSelect($event, i)" />
+                  <small class="hint">PDF/image, max 5MB</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-add-rvo" (click)="addRvo()">+ Add RVO Membership</button>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════ STEP 4 ═══════════════════════════════ -->
+      <div *ngIf="currentStep === 4" class="step-section">
+        <h3 class="step-heading">Bank & Govt Empanelment</h3>
+        <p class="step-note">Select all institutions you are empanelled with.</p>
+
+        <div class="sub-section" *ngIf="masterData">
+          <h4>PSU Banks</h4>
+          <app-multi-select [options]="masterData.psu_banks" [(selected)]="selectedPsuBanks"></app-multi-select>
+
+          <h4>Private Banks</h4>
+          <app-multi-select [options]="masterData.private_banks" [(selected)]="selectedPrivateBanks"></app-multi-select>
+
+          <h4>NBFCs</h4>
+          <app-multi-select [options]="masterData.nbfcs" [(selected)]="selectedNbfcs"></app-multi-select>
+
+          <h4>PSU Insurance Companies</h4>
+          <app-multi-select [options]="masterData.psu_insurance" [(selected)]="selectedPsuInsurance"></app-multi-select>
+
+          <h4>Private Insurance Companies</h4>
+          <app-multi-select [options]="masterData.private_insurance" [(selected)]="selectedPrivateInsurance"></app-multi-select>
+
+          <h4>Govt. Departments / Courts / Others</h4>
+          <div class="form-group">
+            <input type="text" formControlName="govt_others" placeholder="e.g. NCLT, District Court, Revenue Dept." />
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════ STEP 5 ═══════════════════════════════ -->
+      <div *ngIf="currentStep === 5" class="step-section">
+        <h3 class="step-heading">Speciality Area</h3>
+
+        <div class="sub-section" *ngIf="masterData">
+          <h4>Land & Building <small>(Choose up to 2)</small></h4>
+          <app-multi-select
+            [options]="masterData.land_building_specialities"
+            [(selected)]="selectedLandBuilding"
+            [maxSelect]="2"
+          ></app-multi-select>
+
+          <h4>Plant & Machinery <small>(Choose up to 3)</small></h4>
+          <app-multi-select
+            [options]="getPlantMachineryFlat()"
+            [(selected)]="selectedPlantMachinery"
+            [maxSelect]="3"
+          ></app-multi-select>
+
+          <h4>Securities / Financial Assets</h4>
+          <app-multi-select
+            [options]="masterData.securities_specialities"
+            [(selected)]="selectedSecurities"
+          ></app-multi-select>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════ STEP 6 ═══════════════════════════════ -->
+      <div *ngIf="currentStep === 6" class="step-section">
+        <h3 class="step-heading">Experience Profile</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Years of Experience <span class="req">*</span></label>
+            <input type="number" formControlName="years_of_experience" min="0" max="60" placeholder="e.g. 10" />
+          </div>
+          <div class="form-group">
+            <label>No. of Assignments Completed <span class="req">*</span></label>
+            <select formControlName="assignments_completed_range">
+              <option value="">-- Select Range --</option>
+              <option *ngFor="let r of masterData?.assignment_ranges" [value]="r">{{ r }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Average Ticket Size Handled <span class="req">*</span></label>
+            <select formControlName="avg_ticket_size">
+              <option value="">-- Select Range --</option>
+              <option *ngFor="let t of masterData?.ticket_sizes" [value]="t">{{ t }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Coverage Type <span class="req">*</span></label>
+            <div class="radio-group">
+              <label><input type="radio" formControlName="coverage_type" value="Pan-India" /> Pan-India</label>
+              <label><input type="radio" formControlName="coverage_type" value="Regional" /> Regional</label>
+              <label><input type="radio" formControlName="coverage_type" value="Local" /> Local</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════ STEP 7 ═══════════════════════════════ -->
+      <div *ngIf="currentStep === 7" class="step-section">
+        <h3 class="step-heading">Geographical Coverage</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Primary State <span class="req">*</span></label>
+            <select formControlName="primary_state">
+              <option value="">-- Select State --</option>
+              <option *ngFor="let s of getStateNames()" [value]="s">{{ s }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sub-section" *ngIf="masterData">
+          <h4>Secondary State(s)</h4>
+          <app-multi-select
+            label="Secondary States"
+            [options]="getStateNames()"
+            [(selected)]="selectedSecondaryStates"
+          ></app-multi-select>
+        </div>
+
+        <h4>Willing for:</h4>
+        <div class="checkbox-group">
+          <label>
+            <input type="checkbox" formControlName="willing_outstation" />
+            Outstation Assignments
+          </label>
+          <label>
+            <input type="checkbox" formControlName="willing_emergency" />
+            Emergency / Short-Notice Assignments
+          </label>
+          <label>
+            <input type="checkbox" formControlName="willing_pan_india_travel" />
+            Pan-India (with travel)
+          </label>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════ STEP 8 ═══════════════════════════════ -->
+      <div *ngIf="currentStep === 8" class="step-section">
+        <h3 class="step-heading">Commercial & Working Terms</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Fee Band</label>
+            <input type="text" formControlName="preferred_fee_band" placeholder="e.g. ₹5,000–₹20,000 per report" />
+          </div>
+          <div class="form-group">
+            <label>Assignment Size <span class="req">*</span></label>
+            <div class="radio-group">
+              <label><input type="radio" formControlName="assignment_size" value="Small" /> Small</label>
+              <label><input type="radio" formControlName="assignment_size" value="Medium" /> Medium</label>
+              <label><input type="radio" formControlName="assignment_size" value="Large" /> Large</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Turnaround Time <span class="req">*</span></label>
+            <div class="radio-group">
+              <label *ngFor="let t of masterData?.turnaround_options">
+                <input type="radio" formControlName="turnaround_time" [value]="t" /> {{ t }}
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Payment Mode Accepted <span class="req">*</span></label>
+            <div class="checkbox-group">
+              <label *ngFor="let mode of ['Bank Transfer', 'UPI', 'Cheque']">
+                <input
+                  type="checkbox"
+                  [checked]="selectedPaymentModes.includes(mode)"
+                  (change)="selectedPaymentModes.includes(mode)
+                    ? selectedPaymentModes.splice(selectedPaymentModes.indexOf(mode), 1)
+                    : selectedPaymentModes.push(mode)"
+                />
+                {{ mode }}
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Box -->
+        <div class="summary-box">
+          <h4>Review Summary</h4>
+          <p><strong>Name:</strong> {{ form.get('full_name')?.value }}</p>
+          <p><strong>PAN:</strong> {{ form.get('pan_number')?.value }}</p>
+          <p><strong>Mobile:</strong> {{ form.get('mobile')?.value }} <span class="badge">{{ otpVerified ? '✓ Verified' : '⚠ Not Verified' }}</span></p>
+          <p><strong>State:</strong> {{ form.get('state')?.value }}</p>
+          <p><strong>Coverage:</strong> {{ form.get('coverage_type')?.value }}</p>
+          <p><strong>Experience:</strong> {{ form.get('years_of_experience')?.value }} years</p>
+          <p class="notice">After submission, your application will be reviewed and you'll receive a unique Reference Number.</p>
+        </div>
+      </div>
+
+      <!-- ─── Navigation Buttons ─── -->
+      <div class="nav-buttons">
+        <button type="button" class="btn-prev" (click)="prevStep()" *ngIf="currentStep > 1">← Previous</button>
+        <button
+          type="button"
+          class="btn-next"
+          (click)="nextStep()"
+          *ngIf="currentStep < totalSteps"
+        >
+          Next →
+        </button>
+        <button
+          type="submit"
+          class="btn-submit"
+          *ngIf="currentStep === totalSteps"
+          [disabled]="isSubmitting"
+        >
+          {{ isSubmitting ? 'Submitting...' : 'Submit Application' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

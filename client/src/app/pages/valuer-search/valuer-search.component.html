@@ -1,0 +1,65 @@
+<section class="search-section">
+    <div class="search-hero">
+        <h1>Find a Valuer</h1>
+        <p>Search from our network of IBBI-registered, bank-empanelled valuers across India.</p>
+    </div>
+
+    <div class="search-filters container">
+        <div class="filter-grid">
+            <input type="text" [(ngModel)]="filters.name" placeholder="Valuer Name" />
+            <input type="text" [(ngModel)]="filters.reference_number" placeholder="Reference Number (e.g. NPB0001)" />
+            <select [(ngModel)]="filters.state">
+                <option value="">All States</option>
+                <option *ngFor="let s of filterOptions.states" [value]="s">{{ s }}</option>
+            </select>
+            <select [(ngModel)]="filters.city">
+                <option value="">All Cities</option>
+                <option *ngFor="let c of filterOptions.cities" [value]="c">{{ c }}</option>
+            </select>
+            <select [(ngModel)]="filters.speciality">
+                <option value="">Any Speciality</option>
+                <option *ngFor="let s of filterOptions.specialities" [value]="s">{{ s }}</option>
+            </select>
+            <select [(ngModel)]="filters.coverage_type">
+                <option value="">Any Coverage</option>
+                <option value="Pan-India">Pan-India</option>
+                <option value="Regional">Regional</option>
+                <option value="Local">Local</option>
+            </select>
+        </div>
+        <div class="filter-actions">
+            <button class="btn-search" (click)="search()">Search Valuers</button>
+            <button class="btn-reset" (click)="resetFilters()">Reset</button>
+        </div>
+    </div>
+
+    <div class="results-section container">
+        <div class="loading-spinner" *ngIf="isLoading">Searching...</div>
+
+        <div *ngIf="!isLoading && hasSearched && results.length === 0" class="no-results">
+            <p>No valuers found matching your criteria. Try different filters.</p>
+        </div>
+
+        <div *ngIf="results.length > 0">
+            <p class="result-count">Found <strong>{{ totalResults }}</strong> valuer(s)</p>
+            <div class="results-grid">
+                <div class="valuer-card" *ngFor="let v of results">
+                    <div class="card-header">
+                        <div class="ref-badge">{{ v.reference_number }}</div>
+                        <div class="coverage-tag">{{ v.coverage_type }}</div>
+                    </div>
+                    <h3 class="valuer-name">{{ v.full_name }}</h3>
+                    <p class="valuer-location">📍 {{ v.city }}, {{ v.state }}</p>
+                    <p class="valuer-exp">{{ v.years_of_experience }} years experience · {{ v.assignments_completed_range }} assignments</p>
+                    <p class="valuer-specialities" *ngIf="v.specialities">
+                        <strong>Speciality:</strong> {{ v.specialities }}
+                    </p>
+                    <p class="valuer-institutions" *ngIf="v.institutions">
+                        <strong>Empanelled:</strong> {{ v.institutions | slice:0:60 }}...
+                    </p>
+                    <a [routerLink]="['/valuer', v.id]" class="btn-view">View Profile →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,127 @@
+<div class="container">
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading">Loading profile…</div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="error-box">{{ error }}</div>
+
+  <!-- Profile -->
+  <ng-container *ngIf="valuer && !isLoading">
+
+    <!-- Header -->
+    <div class="profile-header">
+      <img
+        [src]="getPhotoUrl()"
+        alt="Profile Photo"
+        class="profile-photo"
+        (error)="$any($event.target).src='/assets/images/default-avatar.png'"
+      />
+      <div>
+        <span class="ref-display">{{ valuer.reference_number }}</span>
+        <h1 class="profile-name">{{ valuer.full_name }}</h1>
+        <p class="profile-location">{{ valuer.city }}, {{ valuer.state }}</p>
+        <div class="badges-row">
+          <span class="badge coverage">{{ valuer.coverage_type }}</span>
+          <span *ngIf="valuer.yrs_experience" class="badge">{{ valuer.yrs_experience }} yrs experience</span>
+          <span *ngIf="valuer.status === 'approved'" class="badge approved">Approved</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="cards-grid">
+
+      <!-- Personal Details -->
+      <div class="detail-card">
+        <h3>Personal Details</h3>
+        <div class="info-row"><span>Email</span><span>{{ valuer.email }}</span></div>
+        <div class="info-row"><span>Mobile</span><span>{{ valuer.mobile }}</span></div>
+        <div class="info-row"><span>Gender</span><span>{{ valuer.gender }}</span></div>
+        <div class="info-row"><span>Date of Birth</span><span>{{ valuer.dob | date:'mediumDate' }}</span></div>
+      </div>
+
+      <!-- Professional Details -->
+      <div class="detail-card">
+        <h3>Professional Details</h3>
+        <div class="info-row"><span>Qualification</span><span>{{ valuer.highest_qualification }}</span></div>
+        <div class="info-row"><span>Experience (yrs)</span><span>{{ valuer.yrs_experience }}</span></div>
+        <div class="info-row"><span>PAN</span><span>{{ valuer.pan_number }}</span></div>
+        <div class="info-row"><span>IBBI Regd. No.</span><span>{{ valuer.ibbi_registration_number }}</span></div>
+      </div>
+
+      <!-- Speciality Areas -->
+      <div class="detail-card">
+        <h3>Speciality Areas</h3>
+        <ng-container *ngFor="let group of getSpecialitiesByClass()">
+          <p class="sub-label">{{ group.cls }}</p>
+          <div class="tag-list">
+            <span *ngFor="let s of group.items" class="tag">{{ s.speciality }}</span>
+          </div>
+        </ng-container>
+        <p *ngIf="!valuer.speciality_areas?.length" style="color:#9ca3af;font-size:0.85rem">None listed.</p>
+      </div>
+
+      <!-- Coverage -->
+      <div class="detail-card">
+        <h3>Coverage</h3>
+        <div class="info-row"><span>Primary State</span><span>{{ valuer.state }}</span></div>
+        <div class="info-row"><span>Primary City</span><span>{{ valuer.city }}</span></div>
+        <ng-container *ngIf="getSecondaryStates().length">
+          <p class="sub-label">Secondary States</p>
+          <div class="tag-list">
+            <span *ngFor="let st of getSecondaryStates()" class="tag">{{ st }}</span>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="valuer.district_coverage?.length">
+          <p class="sub-label">Districts</p>
+          <div class="tag-list">
+            <span *ngFor="let d of valuer.district_coverage" class="tag">{{ d.district }}</span>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Bank Empanelments -->
+      <div class="detail-card">
+        <h3>Bank Empanelments</h3>
+        <ng-container *ngFor="let group of getEmpanelmentsByType()">
+          <p class="sub-label">{{ group.type }}</p>
+          <div class="tag-list">
+            <span *ngFor="let e of group.items" class="tag bank-tag">{{ e.institution_name }}</span>
+          </div>
+        </ng-container>
+        <p *ngIf="!valuer.bank_empanelments?.length" style="color:#9ca3af;font-size:0.85rem">None listed.</p>
+      </div>
+
+      <!-- RVO Memberships -->
+      <div class="detail-card">
+        <h3>RVO Memberships</h3>
+        <ng-container *ngFor="let r of valuer.rvo_memberships">
+          <div class="rvo-row">
+            <div class="rvo-name">{{ r.rvo_name }}</div>
+            <div class="rvo-meta">Membership No: {{ r.membership_number }} | Valid till: {{ r.valid_till | date:'mediumDate' }}</div>
+          </div>
+        </ng-container>
+        <p *ngIf="!valuer.rvo_memberships?.length" style="color:#9ca3af;font-size:0.85rem">None listed.</p>
+      </div>
+
+      <!-- IBBI Memberships -->
+      <div class="detail-card">
+        <h3>IBBI Memberships</h3>
+        <ng-container *ngFor="let m of valuer.ibbi_memberships">
+          <div class="info-row"><span>Registration No.</span><span>{{ m.ibbi_registration_number }}</span></div>
+          <div class="info-row"><span>Asset Class</span><span>{{ m.asset_class }}</span></div>
+          <div class="info-row"><span>Valid Till</span><span>{{ m.valid_till | date:'mediumDate' }}</span></div>
+        </ng-container>
+        <p *ngIf="!valuer.ibbi_memberships?.length" style="color:#9ca3af;font-size:0.85rem">None listed.</p>
+      </div>
+
+    </div><!-- /cards-grid -->
+
+    <div class="back-link">
+      <a routerLink="/valuer-search">&larr; Back to Search</a>
+    </div>
+
+  </ng-container>
+
+</div>

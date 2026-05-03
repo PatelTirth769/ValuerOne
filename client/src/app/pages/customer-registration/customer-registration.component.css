@@ -1,0 +1,70 @@
+/* Input Styles */
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    /* Ensure padding doesn't affect width */
+    transition: border-color 0.2s;
+    background-color: #fff;
+}
+
+/* Validation Styles */
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+    /* For the star */
+}
+
+.is-invalid {
+    border-color: #dc2626 !important;
+    /* Red border */
+}
+
+/* Error Message Text */
+.error-message {
+    color: #dc2626;
+    font-size: 0.8rem;
+    margin-top: 4px;
+    margin-left: 2px;
+    display: block;
+    text-align: left;
+}
+
+/* Red Star Indicator inside Input */
+.required-star::after {
+    content: "*";
+    color: #dc2626;
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    /* Adjust based on input padding */
+    font-size: 1.2rem;
+    line-height: 1;
+    pointer-events: none;
+}
+
+/* Adjust star position for select */
+.required-star.select-wrapper::after {
+    right: 30px;
+    /* Avoid arrow overlap */
+}
+
+/* Disabled Button Style */
+button:disabled {
+    background-color: #94a3b8;
+    /* Gray color */
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+button:disabled:hover {
+    background-color: #94a3b8;
+    /* No hover effect change */
+}

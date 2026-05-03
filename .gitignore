@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+package-lock.json
+npm-debug.log
+yarn.lock
+pnpm-lock.yaml
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+.env.production
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# Build outputs
+dist/
+build/
+*.tgz
+
+# Angular specific
+.angular/
+.cache/
+out-tsc/
+bazel-out/
+.ng/
+
+# Test coverage
+coverage/
+
+# Logs
+logs/
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Application specific
+uploads/
+temp/
+*.sql
+.vscode/launch.json
+
+# Netlify build directory
+.netlify/
+
+# Node.js
+node_modules
+package-lock.json
+
+# Optional npm cache directory
+.npm
+
+# Optional REPL history
+.node_repl_history
+
+# Production build
+client/dist/
+server/build/
