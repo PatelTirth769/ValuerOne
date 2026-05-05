@@ -48,6 +48,7 @@ Thumbs.db
 uploads/
 temp/
 *.sql
+!Valuationdb_dump.sql
 .vscode/launch.json
 
 # Netlify build directory
