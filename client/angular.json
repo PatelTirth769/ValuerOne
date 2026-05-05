@@ -45,19 +45,7 @@
                   "maximumError": "4kB"
                 }
               ],
-                "outputHashing": "all",
-                "budgets": [
-                  {
-                    "type": "initial",
-                    "maximumWarning": "500kB",
-                    "maximumError": "2MB"
-                  },
-                  {
-                    "type": "anyComponentStyle",
-                    "maximumWarning": "4kB",
-                    "maximumError": "10kB"
-                  }
-                ]
+              "outputHashing": "all"
             },
             "development": {
               "optimization": false,
@@ -67,19 +55,31 @@
           },
           "defaultConfiguration": "production"
         },
-                    "budgets": [
-                      {
-                        "type": "initial",
-                        "maximumWarning": "500kB",
-                        "maximumError": "2MB"
-                      },
-                      {
-                        "type": "anyComponentStyle",
-                        "maximumWarning": "4kB",
-                        "maximumError": "10kB"
-                      }
-                    ],
-                    "outputHashing": "all"
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "valuerone:build:production"
+            },
+            "development": {
+              "buildTarget": "valuerone:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "tsconfig.spec.json",
+            "assets": [
+              {
                 "glob": "**/*",
                 "input": "public"
               }
@@ -89,9 +89,6 @@
             ],
             "scripts": []
           }
-        },
-        "cli": {
-          "analytics": "a9d71eff-0dd2-4fa2-a250-a6ac7c0d9910"
         }
       }
     }
