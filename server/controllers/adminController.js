@@ -1,5 +1,6 @@
 /**
  * ValuerOne — Admin Controller
+ * testing
  * All routes are protected by authenticateToken + requireAdmin middleware
  */
 const db = require('../config/db');
@@ -14,9 +15,9 @@ async function logAdminAction(adminId, entityType, entityId, action, oldValue, n
             `INSERT INTO admin_action_log (admin_id, entity_type, entity_id, action, old_value, new_value, notes)
              VALUES (?, ?, ?, ?, ?, ?, ?)`,
             [adminId, entityType, entityId, action,
-             oldValue ? JSON.stringify(oldValue) : null,
-             newValue ? JSON.stringify(newValue) : null,
-             notes]
+                oldValue ? JSON.stringify(oldValue) : null,
+                newValue ? JSON.stringify(newValue) : null,
+                notes]
         );
     } catch (err) {
         console.error('Failed to log admin action:', err);
@@ -29,7 +30,7 @@ async function logAdminAction(adminId, entityType, entityId, action, oldValue, n
 // ─────────────────────────────────────────────────────────────────────────────
 exports.getDashboardStats = async (req, res) => {
     try {
-        const [[totals]]   = await db.query(`
+        const [[totals]] = await db.query(`
             SELECT
                 COUNT(*) AS total,
                 SUM(status = 'pending')       AS pending,
@@ -79,7 +80,7 @@ exports.getValuerList = async (req, res) => {
         let where = 'WHERE 1=1';
         const params = [];
 
-        if (status)         { where += ' AND vr.status = ?';         params.push(status); }
+        if (status) { where += ' AND vr.status = ?'; params.push(status); }
         if (payment_status) { where += ' AND vr.payment_status = ?'; params.push(payment_status); }
         if (search) {
             where += ' AND (vr.full_name LIKE ? OR vr.reference_number LIKE ? OR vr.email LIKE ? OR vr.mobile LIKE ?)';
@@ -143,13 +144,13 @@ exports.getValuerDetail = async (req, res) => {
 
         const valuer = rows[0];
 
-        const [ibbi]       = await db.query(`SELECT * FROM valuer_ibbi_memberships WHERE valuer_id = ?`, [id]);
-        const [rvo]        = await db.query(`SELECT * FROM valuer_rvo_memberships WHERE valuer_id = ?`, [id]);
-        const [banks]      = await db.query(`SELECT * FROM valuer_bank_empanelments WHERE valuer_id = ?`, [id]);
+        const [ibbi] = await db.query(`SELECT * FROM valuer_ibbi_memberships WHERE valuer_id = ?`, [id]);
+        const [rvo] = await db.query(`SELECT * FROM valuer_rvo_memberships WHERE valuer_id = ?`, [id]);
+        const [banks] = await db.query(`SELECT * FROM valuer_bank_empanelments WHERE valuer_id = ?`, [id]);
         const [speciality] = await db.query(`SELECT * FROM valuer_speciality_areas WHERE valuer_id = ?`, [id]);
-        const [secondary]  = await db.query(`SELECT * FROM valuer_secondary_states WHERE valuer_id = ?`, [id]);
-        const [districts]  = await db.query(`SELECT * FROM valuer_district_coverage WHERE valuer_id = ?`, [id]);
-        const [actionLog]  = await db.query(
+        const [secondary] = await db.query(`SELECT * FROM valuer_secondary_states WHERE valuer_id = ?`, [id]);
+        const [districts] = await db.query(`SELECT * FROM valuer_district_coverage WHERE valuer_id = ?`, [id]);
+        const [actionLog] = await db.query(
             `SELECT al.*, u.username AS admin_name
              FROM admin_action_log al
              LEFT JOIN users u ON u.id = al.admin_id
@@ -162,13 +163,13 @@ exports.getValuerDetail = async (req, res) => {
             success: true,
             data: {
                 ...valuer,
-                ibbi_memberships:  ibbi,
-                rvo_memberships:   rvo,
+                ibbi_memberships: ibbi,
+                rvo_memberships: rvo,
                 bank_empanelments: banks,
-                speciality_areas:  speciality,
-                secondary_states:  secondary,
+                speciality_areas: speciality,
+                secondary_states: secondary,
                 district_coverage: districts,
-                action_log:        actionLog
+                action_log: actionLog
             }
         });
     } catch (error) {
@@ -184,9 +185,9 @@ exports.getValuerDetail = async (req, res) => {
 // ─────────────────────────────────────────────────────────────────────────────
 exports.updateValuerStatus = async (req, res) => {
     try {
-        const { id }       = req.params;
+        const { id } = req.params;
         const { action, notes, rejection_reason } = req.body;
-        const adminId      = req.user.userId;
+        const adminId = req.user.userId;
 
         if (!['approve', 'reject'].includes(action)) {
             return res.status(400).json({ success: false, message: 'action must be approve or reject.' });
@@ -246,9 +247,9 @@ exports.updateValuerStatus = async (req, res) => {
 // ─────────────────────────────────────────────────────────────────────────────
 exports.updatePaymentStatus = async (req, res) => {
     try {
-        const { id }       = req.params;
+        const { id } = req.params;
         const { action, notes, rejection_reason } = req.body;
-        const adminId      = req.user.userId;
+        const adminId = req.user.userId;
 
         if (!['verify', 'reject'].includes(action)) {
             return res.status(400).json({ success: false, message: 'action must be verify or reject.' });
