@@ -3,8 +3,9 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { RouterLink, ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AdminService } from '../../../services/admin.service';
+import { API_BASE_URL } from '../../../config';
 
-const IMG_BASE = 'http://localhost:5000/';
+const IMG_BASE = `${API_BASE_URL}/`;
 
 @Component({
   selector: 'app-admin-valuer-detail',

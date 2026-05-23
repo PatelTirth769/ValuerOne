@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { API_BASE_URL } from '../../config';
 
 @Component({
   selector: 'app-valuation-registration',
@@ -84,7 +85,7 @@ export class ValuationRegistrationComponent {
 
     console.log('Submitting Valuation Registration...');
 
-    this.http.post('http://localhost:5000/api/valuation/register', formData).subscribe({
+    this.http.post(`${API_BASE_URL}/api/valuation/register`, formData).subscribe({
       next: (response: any) => {
         console.log('Success:', response);
         alert('Valuation Registered Successfully!');

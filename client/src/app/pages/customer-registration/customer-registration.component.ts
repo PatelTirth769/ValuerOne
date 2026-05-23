@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { API_BASE_URL } from '../../config';
 
 @Component({
   selector: 'app-customer-registration',
@@ -59,7 +60,7 @@ export class CustomerRegistrationComponent {
     // Actually, looking at the original HTML, it was `action="https://formspree.io/f/mbdjpzzw"`.
     // I will try to POST to that URL using HttpClient.
 
-    this.http.post('http://localhost:5000/api/customer/register', this.customerForm.value).subscribe({
+    this.http.post(`${API_BASE_URL}/api/customer/register`, this.customerForm.value).subscribe({
       next: (response: any) => {
         console.log('Success:', response);
         alert('Customer Registration Submitted Successfully!');

@@ -2,6 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, BehaviorSubject, tap, catchError, throwError } from 'rxjs';
+import { API_BASE_URL } from '../config';
 
 export interface User {
     id: number;
@@ -32,7 +33,7 @@ export interface ApiResponse {
     providedIn: 'root'
 })
 export class AuthService {
-    private readonly API_URL = 'http://localhost:5000/api/auth';
+    private readonly API_URL = `${API_BASE_URL}/api/auth`;
     private readonly ACCESS_TOKEN_KEY = 'accessToken';
     private readonly REFRESH_TOKEN_KEY = 'refreshToken';
     private readonly USER_KEY = 'user';

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { API_BASE_URL } from '../../../config';
 
 @Component({
   selector: 'app-services',
@@ -11,7 +12,7 @@ import { HttpClient } from '@angular/common/http';
   styleUrl: './services.component.css'
 })
 export class ServicesComponent implements OnInit {
-  private readonly API_URL = 'http://localhost:5000/api/valuation';
+  private readonly API_URL = `${API_BASE_URL}/api/valuation`;
 
   // Dropdown options
   states: string[] = [];

@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API_BASE_URL } from '../config';
 
-const API = 'http://localhost:5000/api/valuer';
+const API = `${API_BASE_URL}/api/valuer`;
 
 @Injectable({ providedIn: 'root' })
 export class ValuerService {
@@ -58,12 +59,12 @@ export class ValuerService {
 
     /** POST /api/auth/send-otp — send mobile OTP */
     sendOtp(mobile: string): Observable<any> {
-        return this.http.post('http://localhost:5000/api/auth/send-otp', { mobile });
+        return this.http.post(`${API_BASE_URL}/api/auth/send-otp`, { mobile });
     }
 
     /** POST /api/auth/verify-otp — verify mobile OTP */
     verifyOtp(mobile: string, otp: string): Observable<any> {
-        return this.http.post('http://localhost:5000/api/auth/verify-otp', { mobile, otp });
+        return this.http.post(`${API_BASE_URL}/api/auth/verify-otp`, { mobile, otp });
     }
 
     /** GET /api/valuer/my-application — logged-in valuer's application status */

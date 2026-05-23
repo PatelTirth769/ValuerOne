@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API_BASE_URL } from '../config';
 
-const API = 'http://localhost:5000/api/admin';
-const VALUER_API = 'http://localhost:5000/api/valuer';
-const FEE_API = 'http://localhost:5000/api/membership-fee';
+const API = `${API_BASE_URL}/api/admin`;
+const VALUER_API = `${API_BASE_URL}/api/valuer`;
+const FEE_API = `${API_BASE_URL}/api/membership-fee`;
 
 @Injectable({ providedIn: 'root' })
 export class AdminService {
