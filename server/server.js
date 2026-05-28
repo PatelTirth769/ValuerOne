@@ -16,7 +16,7 @@ const adminRoutes     = require('./routes/adminRoutes');
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 3636;
+const PORT = process.env.PORT || 5000;
 
 // Security Middleware
 app.use(helmet()); // Adds various security headers
@@ -32,9 +32,9 @@ const generalLimiter = rateLimit({
 // Middleware
 const allowedOrigins = [
     'http://localhost:4200',
-    'http://localhost:3636',
+    'http://localhost:5000',
     'http://127.0.0.1:4200',
-    'http://127.0.0.1:3636'
+    'http://127.0.0.1:5000'
 ];
 
 if (process.env.FRONTEND_URL) {
@@ -63,6 +63,11 @@ app.use(cors({
 app.use(generalLimiter);
 app.use(express.json()); // Parse JSON bodies
 app.use(express.urlencoded({ extended: true })); // Parse URL-encoded bodies
+
+// Ensure uploads directory exists
+if (!fs.existsSync('./uploads')) {
+    fs.mkdirSync('./uploads');
+}
 
 // Static Folder for Uploads
 app.use('/uploads', express.static('uploads'));
